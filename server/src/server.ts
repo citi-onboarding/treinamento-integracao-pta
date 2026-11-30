@@ -7,9 +7,11 @@ import { booksRouter } from "./books.js";
 import { openapi } from "./openapi.js";
 import { errorHandler, notFound } from "./problem.js";
 
-declare module "express-serve-static-core" {
-  interface Request {
-    id: string;
+declare global {
+  namespace Express {
+    interface Request {
+      id: string;
+    }
   }
 }
 
