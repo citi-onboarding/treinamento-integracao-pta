@@ -114,26 +114,34 @@ export function BooksPanel() {
               <>
                 <input value={editTitle} onChange={(event) => setEditTitle(event.target.value)} />
                 <input value={editAuthor} onChange={(event) => setEditAuthor(event.target.value)} />
-                <button type="button" onClick={() => update.mutate({ id: book.id, title: editTitle, author: editAuthor })}>
-                  Salvar
-                </button>
-                <button type="button" onClick={() => setEditingId(null)}>Cancelar</button>
+                <span className="actions">
+                  <button type="button" onClick={() => update.mutate({ id: book.id, title: editTitle, author: editAuthor })}>
+                    Salvar
+                  </button>
+                  <button type="button" className="danger" onClick={() => setEditingId(null)}>
+                    Cancelar
+                  </button>
+                </span>
               </>
             ) : (
               <>
                 <strong>{book.title}</strong> · {book.author}
                 {book.year ? ` · ${book.year}` : ""}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEditingId(book.id);
-                    setEditTitle(book.title);
-                    setEditAuthor(book.author);
-                  }}
-                >
-                  Editar
-                </button>
-                <button type="button" onClick={() => remove.mutate(book.id)}>Excluir</button>
+                <span className="actions">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingId(book.id);
+                      setEditTitle(book.title);
+                      setEditAuthor(book.author);
+                    }}
+                  >
+                    Editar
+                  </button>
+                  <button type="button" className="danger" onClick={() => remove.mutate(book.id)}>
+                    Excluir
+                  </button>
+                </span>
               </>
             )}
           </li>
